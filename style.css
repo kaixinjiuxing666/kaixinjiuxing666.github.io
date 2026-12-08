@@ -312,6 +312,17 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
   text-decoration-color: var(--accent);
 }
 
+/* article pages: tighter vertical rhythm between every section */
+.wrap-post { padding-top: 3rem; padding-bottom: 3rem; }
+.wrap-post .site-header { margin-bottom: 2rem; }
+.wrap-post .eyebrow { margin-bottom: 1rem; }
+.wrap-post .post h1 { margin-bottom: 1.75rem; }
+.wrap-post .contents { padding: 1rem 0; margin-bottom: 2rem; }
+.wrap-post .contents ol { row-gap: .35rem; }
+.wrap-post .prose p { margin-bottom: 1.25em; }
+.wrap-post .prose h2 { margin: 2.25rem 0 1rem; }
+.wrap-post .site-footer { margin-top: 3rem; }
+
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -340,11 +351,17 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
 @media (max-width: 34rem) {
   .wrap { padding: 3rem 1.375rem 3.5rem; }
   .wrap-home { padding: 2.25rem 1.375rem 2.5rem; }
+  .wrap-post { padding: 2.25rem 1.375rem 2.5rem; }
   .site-header { margin-bottom: 3.25rem; }
   .wrap-home .site-header { margin-bottom: 1.5rem; }
+  .wrap-post .site-header { margin-bottom: 1.5rem; }
   .intro { margin-bottom: 2rem; }
   .wrap-home .intro { margin-bottom: 1.5rem; }
   .wrap-home .site-footer { margin-top: 2.25rem; }
+  .wrap-post .site-footer { margin-top: 2.25rem; }
+  .wrap-post .post h1 { margin-bottom: 1.5rem; }
+  .wrap-post .contents { margin-bottom: 1.5rem; }
+  .wrap-post .prose h2 { margin-top: 1.75rem; }
   .post h1 { font-size: 1.875rem; }
   .post-list li { grid-template-columns: 2.5rem 1fr; column-gap: .75rem; }
   .contents li { grid-template-columns: 2.5rem 1fr; column-gap: .75rem; }
