@@ -65,8 +65,16 @@ a { color: inherit; }
   padding: 4.5rem 1.75rem 5rem;
 }
 
-/* home pages: tighter vertical rhythm around the intro text */
-.wrap-home .site-header { margin-bottom: 2.5rem; }
+/* home pages: tighter vertical rhythm between every section */
+.wrap-home { padding-top: 3rem; padding-bottom: 3rem; }
+.wrap-home .site-header { margin-bottom: 1.75rem; }
+.wrap-home .intro { margin-bottom: 1.75rem; }
+.wrap-home .tagline p + p { margin-top: .8em; }
+.wrap-home .label { margin-bottom: 1rem; }
+.wrap-home .post-list li { padding: 1.25rem 0; }
+.wrap-home .post-list .title-alt { margin-top: .3rem; }
+.wrap-home .post-list .meta { margin-top: .5rem; }
+.wrap-home .site-footer { margin-top: 3rem; }
 
 /* ---------- header ---------- */
 
@@ -330,9 +338,12 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
 
 @media (max-width: 34rem) {
   .wrap { padding: 3rem 1.375rem 3.5rem; }
+  .wrap-home { padding: 2.25rem 1.375rem 2.5rem; }
   .site-header { margin-bottom: 3.25rem; }
-  .wrap-home .site-header { margin-bottom: 2rem; }
+  .wrap-home .site-header { margin-bottom: 1.5rem; }
   .intro { margin-bottom: 2rem; }
+  .wrap-home .intro { margin-bottom: 1.5rem; }
+  .wrap-home .site-footer { margin-top: 2.25rem; }
   .post h1 { font-size: 1.875rem; }
   .post-list li { grid-template-columns: 2.5rem 1fr; column-gap: .75rem; }
   .contents li { grid-template-columns: 2.5rem 1fr; column-gap: .75rem; }
