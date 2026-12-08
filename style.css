@@ -164,7 +164,6 @@ a { color: inherit; }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   padding-top: .55rem;
-  transition: color .25s ease;
 }
 
 .post-list .title {
@@ -179,14 +178,12 @@ a { color: inherit; }
 
 html[lang="en"] .post-list .title { letter-spacing: 0; }
 
-.post-list li:hover .title,
-.post-list li:focus-within .title {
+/* only the title under the pointer reacts; the other one stays put */
+.post-list .title:hover,
+.post-list .title:focus-visible {
   transform: translateX(.4rem);
   color: var(--accent);
 }
-
-.post-list li:hover .num,
-.post-list li:focus-within .num { color: var(--accent); }
 
 /* counterpart-language title: its own line, smaller, links to the other version */
 .post-list .title-alt {
@@ -196,7 +193,7 @@ html[lang="en"] .post-list .title { letter-spacing: 0; }
   line-height: 1.5;
   color: var(--muted);
   text-decoration: none;
-  transition: color .2s ease;
+  transition: transform .25s ease, color .25s ease;
 }
 
 .post-list .title-alt:lang(en) {
@@ -209,7 +206,11 @@ html[lang="en"] .post-list .title { letter-spacing: 0; }
   letter-spacing: .02em;
 }
 
-.post-list .title-alt:hover { color: var(--accent); }
+.post-list .title-alt:hover,
+.post-list .title-alt:focus-visible {
+  transform: translateX(.4rem);
+  color: var(--accent);
+}
 
 .post-list .meta {
   margin-top: .7rem;
