@@ -66,15 +66,15 @@ a { color: inherit; }
 }
 
 /* home pages: tighter vertical rhythm between every section */
-.wrap-home { padding-top: 3rem; padding-bottom: 3rem; }
-.wrap-home .site-header { margin-bottom: 1.75rem; }
-.wrap-home .intro { margin-bottom: 1.75rem; }
+.wrap-home { padding-top: 2rem; padding-bottom: 2rem; }
+.wrap-home .site-header { margin-bottom: .9rem; padding-bottom: .85rem; }
+.wrap-home .intro { margin-bottom: .9rem; }
 .wrap-home .tagline p + p { margin-top: .8em; }
-.wrap-home .label { margin-bottom: 1rem; }
-.wrap-home .post-list li { padding: 1.25rem 0; }
-.wrap-home .post-list .title-alt { margin-top: .3rem; }
-.wrap-home .post-list .meta { margin-top: .5rem; }
-.wrap-home .site-footer { margin-top: 3rem; }
+.wrap-home .label { margin-bottom: .5rem; }
+.wrap-home .post-list li { padding: .7rem 0; }
+.wrap-home .post-list .title-alt { margin-top: .1rem; line-height: 1.45; }
+.wrap-home .post-list .meta { margin-top: .25rem; line-height: 1.6; }
+.wrap-home .site-footer { margin-top: 0; padding-top: .9rem; }
 
 /* ---------- header ---------- */
 
@@ -323,6 +323,88 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
 .wrap-post .prose h2 { margin: 2.25rem 0 1rem; }
 .wrap-post .site-footer { margin-top: 3rem; }
 
+/* ---------- epigraph & notes ---------- */
+
+.epigraph {
+  margin: 0 0 2.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+}
+
+.epigraph blockquote p {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.epigraph blockquote p + p { margin-top: .55em; }
+
+.epigraph blockquote p:lang(en),
+.epigraph blockquote p:lang(de) {
+  font-family: var(--serif-en);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.epigraph figcaption {
+  margin-top: 1rem;
+  font-family: var(--sans);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.wrap-post .epigraph { margin-bottom: 2rem; }
+
+.notes {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.wrap-post .notes { margin-top: 2.75rem; }
+
+.notes .label { margin-bottom: 1.1rem; }
+
+.notes ol { list-style: none; }
+
+.notes li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  column-gap: .75rem;
+  font-size: .875rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.notes li + li { margin-top: 1rem; }
+
+.notes .num {
+  font-family: var(--sans);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  padding-top: .3rem;
+}
+
+.notes p { margin: 0; }
+
+.fn-ref {
+  font-size: .7em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.fn-ref a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.fn-ref a:hover { color: var(--accent); }
+
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -350,14 +432,14 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
 
 @media (max-width: 34rem) {
   .wrap { padding: 3rem 1.375rem 3.5rem; }
-  .wrap-home { padding: 2.25rem 1.375rem 2.5rem; }
+  .wrap-home { padding: 1.75rem 1.375rem 1.75rem; }
   .wrap-post { padding: 2.25rem 1.375rem 2.5rem; }
   .site-header { margin-bottom: 3.25rem; }
-  .wrap-home .site-header { margin-bottom: 1.5rem; }
+  .wrap-home .site-header { margin-bottom: .75rem; }
   .wrap-post .site-header { margin-bottom: 1.5rem; }
   .intro { margin-bottom: 2rem; }
-  .wrap-home .intro { margin-bottom: 1.5rem; }
-  .wrap-home .site-footer { margin-top: 2.25rem; }
+  .wrap-home .intro { margin-bottom: .75rem; }
+  .wrap-home .site-footer { margin-top: 0; }
   .wrap-post .site-footer { margin-top: 2.25rem; }
   .wrap-post .post h1 { margin-bottom: 1.5rem; }
   .wrap-post .contents { margin-bottom: 1.5rem; }
@@ -365,6 +447,8 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
   .post h1 { font-size: 1.875rem; }
   .post-list li { grid-template-columns: 2.5rem 1fr; column-gap: .75rem; }
   .contents li { grid-template-columns: 2.5rem 1fr; column-gap: .75rem; }
+  .notes li { grid-template-columns: 2rem 1fr; column-gap: .5rem; }
+  .epigraph { padding-left: 1rem; }
   .post-list .title { font-size: 1.3125rem; }
   body { font-size: 1.125rem; }
 }
