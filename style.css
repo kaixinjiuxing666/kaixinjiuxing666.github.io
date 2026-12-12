@@ -499,7 +499,7 @@ body.has-bg .wrap {
   width: 100%;
   margin: auto;
   padding: 2.5rem 3rem 2.25rem;
-  background: rgba(9,9,12,.72);
+  background: rgba(9,9,12,.8);
   border: 1px solid rgba(255,255,255,.1);
   box-shadow: 0 1.75rem 4rem -.75rem rgba(0,0,0,.65);
 }
