@@ -9,7 +9,13 @@
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="en" href="en/index.html">
 </head>
-<body>
+<body class="has-bg">
+<div class="bg-layer" aria-hidden="true">
+  <canvas id="starCanvas"></canvas>
+  <img id="realStarImg" src="assets/star-burst.png" alt="">
+  <img id="buildingImg" src="assets/night-city.png" alt="">
+</div>
+
 <div class="wrap wrap-home">
 
   <header class="site-header">
@@ -69,5 +75,71 @@
   </footer>
 
 </div>
+
+<script>
+  (function(){
+    var CFG={"starCount":1600,"skyParallax":48,"twinkleSpeed":1,"starParallax":8,"imgW":1920,"imgH":1080,"starNativeW":325,"starNativeH":325,"starScale":1};
+    var canvas=document.getElementById("starCanvas");
+    var ctx=canvas.getContext("2d",{alpha:false});
+    var starEl=document.getElementById("realStarImg");
+    var W=window.innerWidth,H=window.innerHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+    var mouse={nx:0.5,ny:0.5,active:false},skyCur={x:0,y:0},starCur={x:0,y:0},stars=[],time=0,last=performance.now();
+    function syncStar(){
+      var cs=Math.max(W/CFG.imgW,H/CFG.imgH);
+      starEl.style.width=Math.round(CFG.starNativeW*cs*CFG.starScale)+"px";
+      starEl.style.height=Math.round(CFG.starNativeH*cs*CFG.starScale)+"px";
+    }
+    function initStars(){
+      var m=130;stars=new Array(CFG.starCount);
+      for(var i=0;i<CFG.starCount;i++){
+        var p=Math.random(),d,r,a;
+        if(p<0.62){d=0.35;r=0.42+Math.random()*0.55;a=0.25+Math.random()*0.45}
+        else if(p<0.90){d=0.72;r=0.65+Math.random()*0.75;a=0.45+Math.random()*0.45}
+        else{d=1.15;r=0.95+Math.random()*0.85;a=0.68+Math.random()*0.32}
+        var cp=Math.random(),rgb="255,255,255";
+        if(cp>0.72&&cp<=0.92)rgb="186,228,255";else if(cp>0.92)rgb="255,236,196";
+        stars[i]={x:-m+Math.random()*(W+m*2),y:-m+Math.random()*(H+m*2),d:d,r:r,a:a,ph:Math.random()*6.283,sp:0.7+Math.random()*1.9,rgb:rgb};
+      }
+    }
+    function resize(){
+      W=window.innerWidth;H=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);syncStar();initStars();
+    }
+    window.addEventListener("resize",resize);
+    window.addEventListener("mousemove",function(e){mouse.nx=e.clientX/Math.max(1,W);mouse.ny=e.clientY/Math.max(1,H);mouse.active=true;});
+    document.addEventListener("mouseleave",function(){mouse.active=false;});
+    window.addEventListener("blur",function(){mouse.active=false;});
+    window.addEventListener("touchmove",function(e){if(e.touches.length){mouse.nx=e.touches[0].clientX/Math.max(1,W);mouse.ny=e.touches[0].clientY/Math.max(1,H);mouse.active=true;}},{passive:true});
+    window.addEventListener("touchend",function(){mouse.active=false;},{passive:true});
+    resize();
+    function loop(now){
+      var dt=Math.min((now-last)/1000,0.05);last=now;time+=dt;
+      var dx=Math.sin(time*0.28)*6,dy=Math.cos(time*0.22)*4;
+      var tx=mouse.active?(0.5-mouse.nx)*2*CFG.skyParallax+dx:dx;
+      var ty=mouse.active?(0.5-mouse.ny)*2*CFG.skyParallax+dy:dy;
+      var lf=1-Math.pow(1-0.06,dt*60);
+      skyCur.x+=(tx-skyCur.x)*lf;skyCur.y+=(ty-skyCur.y)*lf;
+      var stx=0,sty=0;
+      if(mouse.active&&CFG.starParallax>0){
+        stx=Math.tanh((0.5-mouse.nx)*2*1.15)*CFG.starParallax;
+        sty=Math.tanh((0.5-mouse.ny)*2*1.15)*CFG.starParallax;
+      }
+      var slf=1-Math.pow(1-0.045,dt*60);
+      starCur.x+=(stx-starCur.x)*slf;starCur.y+=(sty-starCur.y)*slf;
+      starEl.style.transform="translate3d(calc(-50% + "+starCur.x.toFixed(2)+"px), calc(-50% + "+starCur.y.toFixed(2)+"px), 0)";
+      ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+      for(var i=0;i<stars.length;i++){
+        var s=stars[i],sx=s.x+skyCur.x*s.d,sy=s.y+skyCur.y*s.d;
+        if(sx<-4||sx>W+4||sy<-4||sy>H+4)continue;
+        var al=s.a*(0.58+0.42*Math.sin(time*s.sp*CFG.twinkleSpeed+s.ph));
+        ctx.fillStyle="rgba("+s.rgb+","+al.toFixed(2)+")";
+        ctx.beginPath();ctx.arc(sx,sy,s.r,0,6.283);ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+</script>
 </body>
 </html>

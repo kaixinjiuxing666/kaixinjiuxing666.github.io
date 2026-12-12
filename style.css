@@ -428,6 +428,87 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
 
 .site-footer a:hover { color: var(--accent); }
 
+/* ---------- homepage background ---------- */
+
+/* the home page runs on the dark palette in both colour schemes, and its
+   content floats in the middle of the starfield on a translucent panel */
+body.has-bg {
+  --paper:  #0d0d11;
+  --ink:    #f4f3ee;
+  --ink-2:  #d8d7d1;
+  --muted:  #a8a79f;
+  --rule:   #3a3a42;
+  --accent: #e0705a;
+
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.75rem 1rem;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .85;
+}
+
+/* paint order = DOM order, exactly as in the reference: star canvas, then
+   the star burst, then the skyline (which carries the alpha holes the
+   stars shine through) */
+.bg-layer > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+#starCanvas {
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#realStarImg {
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  user-select: none;
+  mix-blend-mode: screen;
+  animation: starPulse 3.6s ease-in-out infinite;
+}
+
+#buildingImg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  user-select: none;
+}
+
+@keyframes starPulse {
+  0%, 100% { opacity: .93; }
+  50% { opacity: 1; }
+}
+
+body.has-bg .wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: auto;
+  padding: 2.5rem 3rem 2.25rem;
+  background: rgba(9,9,12,.72);
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 1.75rem 4rem -.75rem rgba(0,0,0,.65);
+}
+
+@media (max-width: 34rem) {
+  body.has-bg { padding: 1rem .75rem; }
+  body.has-bg .wrap { padding: 1.75rem 1.375rem 1.5rem; }
+}
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 34rem) {
@@ -457,6 +538,21 @@ html[lang="en"] .prose h2 { letter-spacing: 0; }
 
 @media print {
   .site-nav, .contents, .site-footer { display: none; }
+  .bg-layer { display: none; }
   body { font-size: 11pt; line-height: 1.7; }
   .wrap { max-width: none; padding: 0; }
+  body.has-bg {
+    --ink: #17171a;
+    --ink-2: #35353a;
+    --muted: #7a7972;
+    --rule: #e4e1d9;
+    display: block;
+    padding: 0;
+  }
+  body.has-bg .wrap {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+  }
 }
