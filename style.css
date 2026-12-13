@@ -454,38 +454,54 @@ body.has-bg {
   opacity: .85;
 }
 
-/* paint order = DOM order, exactly as in the reference: star canvas, then
-   the star burst, then the skyline (which carries the alpha holes the
-   stars shine through) */
+/* paint order: star canvas, sky pixels (screen-blended, pulsing), meteors,
+   then the building pixels on top — so a shooting star streaks through open
+   sky and disappears behind the skyline wherever a building stands */
 .bg-layer > * {
   position: absolute;
   pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 #starCanvas {
   inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
   background: #000;
 }
 
-#realStarImg {
-  left: 50%;
-  top: 50%;
-  transform: translate3d(-50%, -50%, 0);
-  user-select: none;
+#meteorCanvas {
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#skyPixelCanvas {
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: block;
   mix-blend-mode: screen;
+  opacity: 1;
+  filter: brightness(1.05);
+  will-change: transform, opacity;
   animation: starPulse 3.6s ease-in-out infinite;
 }
 
-#buildingImg {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  user-select: none;
+#buildingPixelCanvas {
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: block;
+  opacity: 1;
+  transform: none;
 }
 
 @keyframes starPulse {
@@ -499,7 +515,7 @@ body.has-bg .wrap {
   width: 100%;
   margin: auto;
   padding: 2.5rem 3rem 2.25rem;
-  background: rgba(9,9,12,.8);
+  background: rgba(9,9,12,.88);
   border: 1px solid rgba(255,255,255,.1);
   box-shadow: 0 1.75rem 4rem -.75rem rgba(0,0,0,.65);
 }
